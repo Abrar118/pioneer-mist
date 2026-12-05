@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2025-12-05T00:00:00.000Z",
+  "title": "Design System: Pioneers of MIST",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Gazette Paper", "canonical": "#f3efe3" },
+      "paper-deep": { "role": "neutral", "displayName": "Paper Deep", "canonical": "#ece4d1" },
+      "ink": { "role": "neutral", "displayName": "Press Ink", "canonical": "#17140f" },
+      "muted": { "role": "neutral", "displayName": "Faded Ink", "canonical": "#5c5442" },
+      "spot-red": { "role": "primary", "displayName": "Spot Red", "canonical": "#9e2f1f" },
+      "brass": { "role": "tertiary", "displayName": "Brass", "canonical": "#c9a24b" },
+      "dark-paper": { "role": "neutral", "displayName": "Night Paper", "canonical": "#14110d" },
+      "dark-ink": { "role": "neutral", "displayName": "Night Ink (cream text)", "canonical": "#ede5cf" },
+      "dark-red": { "role": "primary", "displayName": "Night Red", "canonical": "#e0654a" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Thesis Display", "purpose": "The single page thesis line. Newsreader 900." },
+      "label": { "displayName": "Typesetter's Furniture", "purpose": "Datelines, eyebrows, CTAs, meta. Outfit small-caps, wide tracking." }
+    },
+    "motion": [
+      { "name": "state-ease", "value": "160ms–180ms ease color/transform transitions", "purpose": "The only motion vocabulary; state feedback, never entrances." }
+    ],
+    "breakpoints": [
+      { "name": "cells-stack", "value": "720px" },
+      { "name": "martyrs-stack", "value": "860px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gazette CTA",
+      "kind": "button",
+      "refersTo": "gazette-cta",
+      "description": "Square ink button with tracked uppercase label; turns spot red on panel hover.",
+      "html": "<a class=\"ds-cta\" href=\"#\">Read the tribute <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-cta { display: inline-flex; align-items: center; gap: 0.6rem; border: 2px solid #17140f; background: #17140f; color: #f3efe3; padding: 0.95rem 1.5rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background 180ms ease, color 180ms ease; } .ds-cta:hover { background: #9e2f1f; border-color: #9e2f1f; color: #f3efe3; } .ds-cta:focus-visible { outline: 2px solid #9e2f1f; outline-offset: 3px; }"
+    },
+    {
+      "name": "Gazette Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Small-caps header link that gains a red underline on hover.",
+      "html": "<a class=\"ds-navlink\" href=\"#\">Tributes</a>",
+      "css": ".ds-navlink { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #5c5442; text-decoration: none; padding-bottom: 0.2rem; border-bottom: 1px solid transparent; transition: color 160ms ease, border-color 160ms ease; } .ds-navlink:hover { color: #9e2f1f; border-bottom-color: #9e2f1f; }"
+    },
+    {
+      "name": "Tribute Cell",
+      "kind": "card",
+      "refersTo": "feature-panel",
+      "description": "Ruled grid cell: red eyebrow, serif title, muted date pinned low.",
+      "html": "<a class=\"ds-cell\" href=\"#\"><span class=\"ds-cell-eyebrow\">Yamin</span><span class=\"ds-cell-title\">Yamin's Appreciation for My Game Development</span><span class=\"ds-cell-meta\">September 1, 2024</span></a>",
+      "css": ".ds-cell { display: flex; flex-direction: column; gap: 0.5rem; background: #f3efe3; padding: 1.5rem; text-decoration: none; min-height: 8.5rem; border: 1px solid #17140f; transition: background 160ms ease; } .ds-cell:hover { background: #ece4d1; } .ds-cell-eyebrow { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: #9e2f1f; } .ds-cell-title { font-family: Georgia, serif; font-weight: 700; font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; color: #17140f; } .ds-cell-meta { margin-top: auto; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: #5c5442; }"
+    },
+    {
+      "name": "Martyr Tag Pill",
+      "kind": "chip",
+      "refersTo": "gazette-cta",
+      "description": "Red-outlined pill marking a person; the circle is reserved for people.",
+      "html": "<span class=\"ds-pill\">Martyr &middot; CSE-21</span>",
+      "css": ".ds-pill { display: inline-block; font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: #9e2f1f; border: 1px solid #9e2f1f; padding: 0.28rem 0.6rem; border-radius: 9999px; }"
+    },
+    {
+      "name": "Stat Cell",
+      "kind": "custom",
+      "refersTo": "feature-panel",
+      "description": "Hairline-separated label/value pair inside the feature panel's ruled stat row.",
+      "html": "<div class=\"ds-stat\"><span class=\"ds-stat-label\">Martyred</span><span class=\"ds-stat-value\">July 18, 2024</span></div>",
+      "css": ".ds-stat { padding: 0.65rem 1rem 0.65rem 0; border-left: 1px solid #17140f; padding-left: 1rem; } .ds-stat-label { display: block; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #5c5442; } .ds-stat-value { display: block; font-family: Georgia, serif; font-weight: 700; font-size: 0.98rem; line-height: 1.2; margin-top: 0.25rem; color: #17140f; }"
+    },
+    {
+      "name": "Band Divider",
+      "kind": "custom",
+      "refersTo": "feature-panel",
+      "description": "Double-rule section break with a centered small-caps title.",
+      "html": "<div class=\"ds-band\"><span class=\"ds-band-title\">The two pioneers</span></div>",
+      "css": ".ds-band { display: flex; align-items: center; gap: 1.25rem; margin: 3rem 0 1.5rem; } .ds-band::before, .ds-band::after { content: ''; flex: 1; border-top: 4px double #17140f; } .ds-band-title { font-family: ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.32em; text-transform: uppercase; color: #17140f; white-space: nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Memorial Gazette",
+    "overview": "The homepage is a front-page broadsheet, not a marketing hero: the two martyrs carry the front page and every tribute is an item of record. The world is print-first — cream paper, ink, hairline and double rules, small-caps labels, and one spot red reserved for emphasis. It asks to be read slowly: no scattered reveals, no gradients, no glass, no glow, no stock icons.",
+    "keyCharacteristics": [
+      "Print materials only: paper ground, ink type, rules as structure, one spot red.",
+      "Small-caps, wide-tracked sans labels against serif display and body (Newsreader).",
+      "Flat by doctrine: depth comes from rules and tonal shifts, never shadows.",
+      "Real photographs of the martyrs only; nothing decorative standing in for a person."
+    ],
+    "rules": [
+      { "name": "The One Red Rule", "body": "Spot red appears on no more than one element per viewport region at rest; on hover it may transfer to the CTA. A second resting red is a defect.", "section": "colors" },
+      { "name": "The Warm Ground Rule", "body": "Both themes stay warm: no pure white, no blue-black. Paper is #f3efe3-family light, #14110d-family dark.", "section": "colors" },
+      { "name": "The Furniture Rule", "body": "Anything structural or metadata is Outfit small-caps; anything spoken is Newsreader. Never cross the two.", "section": "typography" },
+      { "name": "The Ink-Is-The-Depth Rule", "body": "If an element needs separation, add a rule or shift the tone; never add a shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every new homepage-adjacent surface on paper/ink/rule/small-caps; reach for the gazette before the ivory system.",
+      "Do reserve the circle for people (portraits, martyr tags) and squares for everything else.",
+      "Do set Bangla beside its English line and let both stand.",
+      "Do use the two spacing clamps (panel, band) and nothing improvised."
+    ],
+    "donts": [
+      "Don't add shadows, gradients, glass, blur, or glow to the gazette surface.",
+      "Don't introduce a second accent hue; red is the only saturation.",
+      "Don't animate entrances — the page has no scattered reveals.",
+      "Don't set structural furniture in the serif, or spoken copy in the tracked sans.",
+      "Don't let the global ivory footer or header appear stacked above the colophon on /."
+    ]
+  }
+}

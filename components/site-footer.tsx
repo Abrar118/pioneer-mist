@@ -1,8 +1,18 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { SiteConfig } from "@/config/site";
 import { Mail } from "lucide-react";
 import { Icons } from "./icons";
 
 export function SiteFooter() {
+  const pathname = usePathname();
+
+  // The homepage carries its own gazette colophon; the global footer would stack a second close.
+  if (pathname === "/") {
+    return null;
+  }
+
   return (
     <footer className="border-t border-border/40 bg-background/50 backdrop-blur-xs mt-20">
       <div className="container max-w-7xl mx-auto py-10 md:py-14 flex flex-col items-center justify-between gap-6 md:flex-row">

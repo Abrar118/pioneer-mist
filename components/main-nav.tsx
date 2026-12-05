@@ -8,6 +8,26 @@ import { cn } from "@/lib/utils";
 
 export function MainNav() {
   const pathname = usePathname();
+  const onHome = pathname === "/";
+
+  if (onHome) {
+    return (
+      <nav className="gazette-nav flex items-center gap-6 sm:gap-8">
+        <Link href="/" className="gazette-wordmark">
+          {SiteConfig.name}
+        </Link>
+        <div className="hidden sm:flex items-center gap-6">
+          <Link href="/blog" className="gazette-link">
+            Tributes
+          </Link>
+          <Link href="/about" className="gazette-link">
+            About
+          </Link>
+        </div>
+      </nav>
+    );
+  }
+
   return (
     <nav className="flex items-center space-x-5 lg:space-x-7">
       <Link href="/" className="mr-4 flex items-center space-x-2.5 group">
